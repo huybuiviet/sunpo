@@ -1,4 +1,4 @@
-# 寸法 — Galaxy S24 Ultra
+# 寸法 — Đo kích thước bằng AR trên Android
 
 Đo từ camera sau tới vật hoặc đo đoạn thẳng giữa hai điểm bằng ARCore. Mốc đo nằm tại camera, không phải cạnh dưới hay mặt trước điện thoại.
 
@@ -6,7 +6,11 @@
 
 [Tải APK 2.0](https://github.com/huybuiviet/sunpo/releases/download/v2.0/Sunpo-2.0.apk) · [Xem các phiên bản](https://github.com/huybuiviet/sunpo/releases)
 
-Dành cho thiết bị Android arm64-v8a hỗ trợ ARCore. Đây là bản thử nghiệm ký bằng khóa debug. Mở tệp APK, làm theo hướng dẫn của Android và cấp quyền camera khi sử dụng ứng dụng. Số đo là ước tính.
+Bản APK 2.0 yêu cầu Android 8.0 trở lên, kiến trúc ARM 64-bit (arm64-v8a), OpenGL ES 3.0 trở lên và [thiết bị hỗ trợ ARCore](https://developers.google.com/ar/devices).
+
+Để tự động ước tính kích thước trong ảnh chụp bằng AR, thiết bị cần hỗ trợ Depth API. Khi thiếu dữ liệu độ sâu, hãy chọn **Đặt mốc** và nhập độ dài một đoạn đã biết trong ảnh.
+
+Đây là bản thử nghiệm ký bằng khóa debug. Mở tệp APK, làm theo hướng dẫn của Android và cấp quyền camera khi sử dụng ứng dụng. Số đo là ước tính.
 
 ## Mở dự án
 
@@ -25,7 +29,7 @@ Mở **Đo ảnh AI**, chọn **AI · Chụp và đo** hoặc **AI · Chọn ả
 
 Mô hình [EfficientDet Lite2 của TensorFlow](https://storage.googleapis.com/download.tensorflow.org/models/tflite/task_library/object_detection/android/lite-model_efficientdet_lite2_detection_metadata_1.tflite) có sẵn trong app/src/main/assets/objects.tflite. SHA-256 là 6fd32c84ab1eb0f7e7f3a7a20a20d7df1530daa8378728f7c79571096286bd52.
 
-Đã chạy 11 kiểm thử Java và 7 kiểm thử trên S24 Ultra. Hai kiểm thử bố cục dùng ảnh màn hình riêng desk.png và wall.png trong thư mục kiểm thử tạm. Chúng tự bỏ qua khi không có ảnh. Để chạy lại kiểm thử nhiều vật, tải [ảnh mẫu Google](https://storage.googleapis.com/mediapipe-assets/cats_and_dogs.jpg) vào một thư mục riêng, giữ tên cats_and_dogs.jpg và chạy Gradle connectedDebugAndroidTest với -PvisionFixtures trỏ đến đường dẫn tuyệt đối của thư mục đó. Nếu thiếu ảnh, kiểm thử này được bỏ qua. Chưa đối chiếu kích thước thực tế với thước.
+Đã chạy 11 kiểm thử Java và 7 kiểm thử trên điện thoại Android. Hai kiểm thử bố cục dùng ảnh màn hình riêng desk.png và wall.png trong thư mục kiểm thử tạm. Chúng tự bỏ qua khi không có ảnh. Để chạy lại kiểm thử nhiều vật, tải [ảnh mẫu Google](https://storage.googleapis.com/mediapipe-assets/cats_and_dogs.jpg) vào một thư mục riêng, giữ tên cats_and_dogs.jpg và chạy Gradle connectedDebugAndroidTest với -PvisionFixtures trỏ đến đường dẫn tuyệt đối của thư mục đó. Nếu thiếu ảnh, kiểm thử này được bỏ qua. Chưa đối chiếu kích thước thực tế với thước.
 
 
 Chọn **Đo ảnh AI** ở trên giữa màn hình.
@@ -53,7 +57,7 @@ Với khung chữ nhật, ứng dụng ước tính mặt phẳng từ độ sâ
 
 MainActivity.java quản lý camera, quyền, phiên ARCore, giao diện và chọn điểm. CameraFeed.java vẽ hình camera bằng OpenGL ES. Range.java tính khoảng cách Euclid và lọc trung vị tối đa 5 mẫu. RangeTest.java kiểm tra phép tính, nhiễu, thay đổi vật và mất dữ liệu.
 
-Đã chạy thành công assembleDebug và testDebugUnitTest với JDK 17, Android SDK 35 và Gradle 8.13. Đã cài và mở bản debug trên Galaxy S24 Ultra SM-S928N. Chưa đối chiếu sai số với thước thật.
+Đã chạy thành công assembleDebug và testDebugUnitTest với JDK 17, Android SDK 35 và Gradle 8.13. Bản debug đã được thử trên một mẫu điện thoại Android. Chưa đối chiếu sai số với thước thật.
 
 ## Tham khảo
 
